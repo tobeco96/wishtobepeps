@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WISHTOBEPEPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080a0c;
+    --surface: #0e1115;
+    --surface2: #141820;
+    --border: rgba(255,255,255,0.06);
+    --accent: #00e5ff;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --card-bg: #10141a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: 0.4;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 64px;
+    background: rgba(8,10,12,0.88); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 4px; color: var(--accent); text-decoration: none; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--accent); color: #000 !important; padding: 8px 20px; border-radius: 2px; font-weight: 700 !important; }
+  .nav-cta:hover { background: #fff; }
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 40px 60px; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; inset: -100px;
+    background: radial-gradient(ellipse 60% 40% at 30% 60%, rgba(0,229,255,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 70% 30%, rgba(124,58,237,0.08) 0%, transparent 70%);
+    animation: heroGlow 8s ease-in-out infinite alternate; pointer-events: none;
+  }
+  @keyframes heroGlow { 0% { transform: scale(1); } 100% { transform: scale(1.1) translate(-2%,2%); } }
+  .hero-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(0,229,255,0.3); padding: 6px 16px; border-radius: 2px; margin-bottom: 32px; animation: fadeUp 0.8s ease both; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 12vw, 140px); line-height: 0.9; letter-spacing: 6px; background: linear-gradient(135deg, #fff 30%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: fadeUp 0.9s ease 0.1s both; position: relative; z-index: 1; }
+  .hero-sub { margin-top: 24px; font-size: 14px; color: var(--muted); max-width: 420px; line-height: 1.7; animation: fadeUp 1s ease 0.2s both; }
+  .hero-actions { display: flex; gap: 16px; margin-top: 40px; animation: fadeUp 1s ease 0.3s both; flex-wrap: wrap; justify-content: center; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #000; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; padding: 14px 32px; border-radius: 2px; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+  .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--text); font-family: 'Syne', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; padding: 14px 32px; border-radius: 2px; text-decoration: none; border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s; }
+  .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .trust-bar { display: flex; gap: 40px; margin-top: 64px; flex-wrap: wrap; justify-content: center; animation: fadeUp 1s ease 0.4s both; }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  section { max-width: 1200px; margin: 0 auto; padding: 80px 40px; }
+  .section-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; gap: 16px; flex-wrap: wrap; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(36px, 5vw, 56px); letter-spacing: 3px; line-height: 1; }
+  .cat-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
+  .cat-pill { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; padding: 8px 16px; border-radius: 2px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+  .cat-pill:hover, .cat-pill.active { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,0.05); }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2px; }
+  .product-card { background: var(--card-bg); border: 1px solid var(--border); padding: 28px; position: relative; overflow: hidden; transition: border-color 0.25s, transform 0.25s; }
+  .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: opacity 0.3s; }
+  .product-card:hover { border-color: rgba(0,229,255,0.25); transform: translateY(-3px); }
+  .product-card:hover::before { opacity: 1; }
+  .product-cat-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; opacity: 0.7; }
+  .product-img-wrap { width: 100%; aspect-ratio: 1; background: #0c0f14; border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; overflow: hidden; }
+  .product-img-wrap svg { width: 100%; height: 100%; display: block; }
+  .product-name { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+  .product-desc { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .product-price { font-family: 'JetBrains Mono', monospace; font-size: 18px; color: var(--accent); margin-bottom: 16px; }
+  .btn-telegram { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: rgba(0,229,255,0.08); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); padding: 12px; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; }
+  .btn-telegram:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+  .btn-telegram svg { width: 16px; height: 16px; fill: currentColor; flex-shrink: 0; }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px; }
+  .step-card { background: var(--card-bg); border: 1px solid var(--border); padding: 32px 28px; }
+  .step-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: rgba(0,229,255,0.12); line-height: 1; margin-bottom: 16px; }
+  .step-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .step-text { font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .faq-list { display: flex; flex-direction: column; gap: 2px; }
+  .faq-item { background: var(--card-bg); border: 1px solid var(--border); }
+  .faq-q { width: 100%; background: none; border: none; color: var(--text); font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; text-align: left; padding: 20px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; transition: color 0.2s; }
+  .faq-q:hover { color: var(--accent); }
+  .faq-icon { flex-shrink: 0; width: 20px; height: 20px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: transform 0.3s; color: var(--accent); }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a { display: none; padding: 0 24px 20px; font-size: 13px; color: var(--muted); line-height: 1.8; }
+  .faq-item.open .faq-a { display: block; }
+  footer { border-top: 1px solid var(--border); padding: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 4px; color: var(--accent); }
+  .footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--muted); }
+  .footer-links { display: flex; gap: 24px; list-style: none; }
+  .footer-links a { font-size: 11px; color: var(--muted); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+  .product-card[data-cat].hidden { display: none; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+  @media (max-width: 640px) { nav { padding: 0 20px; } .nav-links { display: none; } section { padding: 60px 20px; } footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">WISHTOBEPEPS</a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://t.me/YOURUSERNAME" target="_blank" class="nav-cta">Order on Telegram</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <span class="hero-badge">Research Grade · Premium Quality</span>
+  <h1>WISHTOBEPEPS</h1>
+  <p class="hero-sub">Premium peptides, SARMs, and ancillaries. Browse the catalog and reach out on Telegram to place your order.</p>
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      Browse Products
+    </a>
+    <a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-ghost">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>
+      Message on Telegram
+    </a>
+  </div>
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-dot"></span>Domestic Shipping</div>
+    <div class="trust-item"><span class="trust-dot"></span>Discreet Packaging</div>
+    <div class="trust-item"><span class="trust-dot"></span>Fast Response</div>
+    <div class="trust-item"><span class="trust-dot"></span>Research Use Only</div>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<section id="products">
+  <div class="section-header">
+    <div>
+      <div class="section-label">// catalog</div>
+      <h2 class="section-title">Products</h2>
+    </div>
+  </div>
+  <div class="cat-filter">
+    <button class="cat-pill active" data-filter="all">All</button>
+    <button class="cat-pill" data-filter="peptides">Peptides</button>
+    <button class="cat-pill" data-filter="sarms">SARMs</button>
+    <button class="cat-pill" data-filter="ancillaries">Ancillaries</button>
+    <button class="cat-pill" data-filter="hair">Hair / Skin</button>
+  </div>
+  <div class="product-grid" id="productGrid">
+
+<!-- RETATRUTIDE -->
+<div class="product-card" data-cat="peptides">
+<div class="product-cat-tag">Peptides</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d1f2d"/><stop offset="100%" style="stop-color:#0a1520"/></linearGradient>
+<linearGradient id="gl1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#1a3a50;stop-opacity:.9"/><stop offset="40%" style="stop-color:#2a6080;stop-opacity:.7"/><stop offset="100%" style="stop-color:#0d2035;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#00e5ff"/><stop offset="100%" style="stop-color:#0090a8"/></linearGradient>
+<linearGradient id="lq1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#00e5ff;stop-opacity:.22"/><stop offset="100%" style="stop-color:#005f6b;stop-opacity:.4"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg1)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl1)" stroke="#00e5ff" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq1)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#040e18" opacity=".88" stroke="#00e5ff" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#00e5ff" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#00e5ff" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="144" font-family="Arial" font-size="10.5" fill="#e8eaf0" text-anchor="middle" font-weight="bold" letter-spacing=".5">RETATRUTIDE</text>
+<text x="150" y="159" font-family="Arial" font-size="9" fill="#00e5ff" text-anchor="middle" letter-spacing="1">10 mg</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#00e5ff" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp1)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#00c4db"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#00e5ff" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">Retatrutide | 10mg</div>
+<div class="product-desc">Triple agonist. GLP-1 / GIP / Glucagon receptor activity. Research compound.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- BPC-157 -->
+<div class="product-card" data-cat="peptides">
+<div class="product-cat-tag">Peptides</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a0d2e"/><stop offset="100%" style="stop-color:#100a1e"/></linearGradient>
+<linearGradient id="gl2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#2d1a50;stop-opacity:.9"/><stop offset="40%" style="stop-color:#4a2878;stop-opacity:.7"/><stop offset="100%" style="stop-color:#1a0d35;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#a855f7"/><stop offset="100%" style="stop-color:#6d28d9"/></linearGradient>
+<linearGradient id="lq2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#a855f7;stop-opacity:.2"/><stop offset="100%" style="stop-color:#4c1d95;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg2)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl2)" stroke="#a855f7" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq2)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#0d0718" opacity=".88" stroke="#a855f7" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#a855f7" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#a855f7" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="146" font-family="Arial" font-size="13" fill="#e8eaf0" text-anchor="middle" font-weight="bold">BPC-157</text>
+<text x="150" y="159" font-family="Arial" font-size="9" fill="#a855f7" text-anchor="middle" letter-spacing="1">5 mg</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#a855f7" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp2)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#9333ea"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#a855f7" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">BPC-157 | 5mg</div>
+<div class="product-desc">Body Protection Compound. Widely studied for tissue repair and recovery research.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- TB-500 -->
+<div class="product-card" data-cat="peptides">
+<div class="product-cat-tag">Peptides</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d1f18"/><stop offset="100%" style="stop-color:#081510"/></linearGradient>
+<linearGradient id="gl3" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#1a3828;stop-opacity:.9"/><stop offset="40%" style="stop-color:#2a5840;stop-opacity:.7"/><stop offset="100%" style="stop-color:#0d2018;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#22c55e"/><stop offset="100%" style="stop-color:#15803d"/></linearGradient>
+<linearGradient id="lq3" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#22c55e;stop-opacity:.2"/><stop offset="100%" style="stop-color:#14532d;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg3)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl3)" stroke="#22c55e" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq3)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#071210" opacity=".88" stroke="#22c55e" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#22c55e" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#22c55e" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="146" font-family="Arial" font-size="13" fill="#e8eaf0" text-anchor="middle" font-weight="bold">TB-500</text>
+<text x="150" y="159" font-family="Arial" font-size="9" fill="#22c55e" text-anchor="middle" letter-spacing="1">5 mg</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#22c55e" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp3)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#16a34a"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#22c55e" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">TB-500 | 5mg</div>
+<div class="product-desc">Thymosin Beta-4 fragment. Research into inflammation, tissue healing, and flexibility.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- GHK-Cu -->
+<div class="product-card" data-cat="peptides">
+<div class="product-cat-tag">Peptides</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a1000"/><stop offset="100%" style="stop-color:#120b00"/></linearGradient>
+<linearGradient id="gl4" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#3d2800;stop-opacity:.9"/><stop offset="40%" style="stop-color:#6b4800;stop-opacity:.7"/><stop offset="100%" style="stop-color:#1f1200;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f59e0b"/><stop offset="100%" style="stop-color:#b45309"/></linearGradient>
+<linearGradient id="lq4" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#f59e0b;stop-opacity:.2"/><stop offset="100%" style="stop-color:#78350f;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg4)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl4)" stroke="#f59e0b" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq4)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#120900" opacity=".88" stroke="#f59e0b" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#f59e0b" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#f59e0b" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="146" font-family="Arial" font-size="13" fill="#e8eaf0" text-anchor="middle" font-weight="bold">GHK-Cu</text>
+<text x="150" y="159" font-family="Arial" font-size="9" fill="#f59e0b" text-anchor="middle" letter-spacing="1">50 mg</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#f59e0b" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp4)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#d97706"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#f59e0b" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">GHK-Cu | 50mg</div>
+<div class="product-desc">Copper peptide. Research interest in collagen synthesis, wound healing, and skin renewal.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- RAD-140 -->
+<div class="product-card" data-cat="sarms">
+<div class="product-cat-tag">SARMs</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a0a0a"/><stop offset="100%" style="stop-color:#120505"/></linearGradient>
+<linearGradient id="gl5" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#3d1010;stop-opacity:.9"/><stop offset="40%" style="stop-color:#6b1818;stop-opacity:.7"/><stop offset="100%" style="stop-color:#200808;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ef4444"/><stop offset="100%" style="stop-color:#b91c1c"/></linearGradient>
+<linearGradient id="lq5" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ef4444;stop-opacity:.2"/><stop offset="100%" style="stop-color:#7f1d1d;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg5)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl5)" stroke="#ef4444" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq5)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#120505" opacity=".88" stroke="#ef4444" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#ef4444" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#ef4444" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="146" font-family="Arial" font-size="13" fill="#e8eaf0" text-anchor="middle" font-weight="bold">RAD-140</text>
+<text x="150" y="159" font-family="Arial" font-size="8" fill="#ef4444" text-anchor="middle" letter-spacing=".5">10mg · 60 CAPS</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#ef4444" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp5)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#dc2626"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#ef4444" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">RAD-140 | 10mg x60</div>
+<div class="product-desc">Testolone. Selective androgen receptor modulator. Research compound — capsule form.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- MK-677 -->
+<div class="product-card" data-cat="sarms">
+<div class="product-cat-tag">SARMs</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0f1a2e"/><stop offset="100%" style="stop-color:#0a1020"/></linearGradient>
+<linearGradient id="gl6" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#1e3a6e;stop-opacity:.9"/><stop offset="40%" style="stop-color:#2d5aaa;stop-opacity:.7"/><stop offset="100%" style="stop-color:#0f2040;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3b82f6"/><stop offset="100%" style="stop-color:#1d4ed8"/></linearGradient>
+<linearGradient id="lq6" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#3b82f6;stop-opacity:.2"/><stop offset="100%" style="stop-color:#1e3a8a;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg6)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl6)" stroke="#3b82f6" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq6)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#060e1e" opacity=".88" stroke="#3b82f6" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#3b82f6" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#3b82f6" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="146" font-family="Arial" font-size="13" fill="#e8eaf0" text-anchor="middle" font-weight="bold">MK-677</text>
+<text x="150" y="159" font-family="Arial" font-size="8" fill="#3b82f6" text-anchor="middle" letter-spacing=".5">25mg · 60 CAPS</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#3b82f6" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp6)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#2563eb"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#3b82f6" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">MK-677 | 25mg x60</div>
+<div class="product-desc">Ibutamoren. GH secretagogue. Research into growth hormone and IGF-1 elevation.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- GW-501516 -->
+<div class="product-card" data-cat="sarms">
+<div class="product-cat-tag">SARMs</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0d1a1a"/><stop offset="100%" style="stop-color:#081010"/></linearGradient>
+<linearGradient id="gl7" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#1a3838;stop-opacity:.9"/><stop offset="40%" style="stop-color:#2a5858;stop-opacity:.7"/><stop offset="100%" style="stop-color:#0d2020;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#14b8a6"/><stop offset="100%" style="stop-color:#0f766e"/></linearGradient>
+<linearGradient id="lq7" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#14b8a6;stop-opacity:.2"/><stop offset="100%" style="stop-color:#134e4a;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg7)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl7)" stroke="#14b8a6" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq7)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#061210" opacity=".88" stroke="#14b8a6" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#14b8a6" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#14b8a6" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="145" font-family="Arial" font-size="11" fill="#e8eaf0" text-anchor="middle" font-weight="bold">GW-501516</text>
+<text x="150" y="159" font-family="Arial" font-size="8" fill="#14b8a6" text-anchor="middle" letter-spacing=".5">10mg · 60 CAPS</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#14b8a6" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp7)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#0d9488"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#14b8a6" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">GW-501516 | 10mg x60</div>
+<div class="product-desc">Cardarine. PPARδ agonist. Endurance and metabolic research compound.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- TADALAFIL LIQUID -->
+<div class="product-card" data-cat="ancillaries">
+<div class="product-cat-tag">Ancillaries</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a0d1a"/><stop offset="100%" style="stop-color:#100810"/></linearGradient>
+<linearGradient id="gl8" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#3a1a3a;stop-opacity:.9"/><stop offset="40%" style="stop-color:#5e2a5e;stop-opacity:.7"/><stop offset="100%" style="stop-color:#1e0d1e;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e879f9"/><stop offset="100%" style="stop-color:#a21caf"/></linearGradient>
+<linearGradient id="lq8" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#e879f9;stop-opacity:.2"/><stop offset="100%" style="stop-color:#701a75;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg8)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl8)" stroke="#e879f9" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq8)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#0e0510" opacity=".88" stroke="#e879f9" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#e879f9" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#e879f9" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="144" font-family="Arial" font-size="11" fill="#e8eaf0" text-anchor="middle" font-weight="bold">TADALAFIL</text>
+<text x="150" y="159" font-family="Arial" font-size="8" fill="#e879f9" text-anchor="middle" letter-spacing=".5">LIQUID 20mg/ml</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#e879f9" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp8)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#c026d3"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#e879f9" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">Tadalafil Liquid | 20mg/ml</div>
+<div class="product-desc">PDE5 inhibitor in liquid form. Research compound.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- TADALAFIL CAPS -->
+<div class="product-card" data-cat="ancillaries">
+<div class="product-cat-tag">Ancillaries</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a0d1a"/><stop offset="100%" style="stop-color:#100810"/></linearGradient>
+<linearGradient id="gl9" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#3a1a3a;stop-opacity:.9"/><stop offset="40%" style="stop-color:#5e2a5e;stop-opacity:.7"/><stop offset="100%" style="stop-color:#1e0d1e;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#f472b6"/><stop offset="100%" style="stop-color:#be185d"/></linearGradient>
+<linearGradient id="lq9" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#f472b6;stop-opacity:.2"/><stop offset="100%" style="stop-color:#831843;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg9)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl9)" stroke="#f472b6" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq9)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#0e0510" opacity=".88" stroke="#f472b6" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#f472b6" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#f472b6" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="144" font-family="Arial" font-size="11" fill="#e8eaf0" text-anchor="middle" font-weight="bold">TADALAFIL</text>
+<text x="150" y="159" font-family="Arial" font-size="8" fill="#f472b6" text-anchor="middle" letter-spacing=".5">20mg · 60 CAPS</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#f472b6" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp9)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#db2777"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#f472b6" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">Tadalafil Capsules | 20mg x60</div>
+<div class="product-desc">PDE5 inhibitor in capsule form. Research compound.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- ENCLOMIPHENE -->
+<div class="product-card" data-cat="ancillaries">
+<div class="product-cat-tag">Ancillaries</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#0f1a10"/><stop offset="100%" style="stop-color:#0a1008"/></linearGradient>
+<linearGradient id="gl10" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#203820;stop-opacity:.9"/><stop offset="40%" style="stop-color:#305830;stop-opacity:.7"/><stop offset="100%" style="stop-color:#102010;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#4ade80"/><stop offset="100%" style="stop-color:#15803d"/></linearGradient>
+<linearGradient id="lq10" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#4ade80;stop-opacity:.2"/><stop offset="100%" style="stop-color:#14532d;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg10)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl10)" stroke="#4ade80" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq10)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#060e06" opacity=".88" stroke="#4ade80" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#4ade80" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#4ade80" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="143" font-family="Arial" font-size="9" fill="#e8eaf0" text-anchor="middle" font-weight="bold">ENCLOMIPHENE</text>
+<text x="150" y="159" font-family="Arial" font-size="8" fill="#4ade80" text-anchor="middle" letter-spacing=".5">12.5mg · 60 CAPS</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#4ade80" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp10)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#16a34a"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#4ade80" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">Enclomiphene | 12.5mg x60</div>
+<div class="product-desc">Selective estrogen receptor modulator. PCT and hormonal balance research.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+<!-- MINOXIDIL -->
+<div class="product-card" data-cat="hair">
+<div class="product-cat-tag">Hair / Skin</div>
+<div class="product-img-wrap">
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="bg11" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#1a1500"/><stop offset="100%" style="stop-color:#100e00"/></linearGradient>
+<linearGradient id="gl11" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#3a3000;stop-opacity:.9"/><stop offset="40%" style="stop-color:#5e5000;stop-opacity:.7"/><stop offset="100%" style="stop-color:#201800;stop-opacity:.9"/></linearGradient>
+<linearGradient id="cp11" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fbbf24"/><stop offset="100%" style="stop-color:#d97706"/></linearGradient>
+<linearGradient id="lq11" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#fbbf24;stop-opacity:.2"/><stop offset="100%" style="stop-color:#92400e;stop-opacity:.35"/></linearGradient>
+</defs>
+<rect width="300" height="300" fill="url(#bg11)"/>
+<rect x="108" y="80" width="84" height="160" rx="8" fill="url(#gl11)" stroke="#fbbf24" stroke-opacity=".3" stroke-width="1"/>
+<rect x="110" y="160" width="80" height="78" rx="0 0 7 7" fill="url(#lq11)"/>
+<rect x="116" y="84" width="9" height="150" rx="5" fill="white" opacity=".07"/>
+<rect x="114" y="108" width="72" height="68" rx="3" fill="#100e00" opacity=".88" stroke="#fbbf24" stroke-opacity=".18" stroke-width=".5"/>
+<text x="150" y="125" font-family="Arial" font-size="7" fill="#fbbf24" text-anchor="middle" letter-spacing="2.5" font-weight="bold">WISHTOBEPEPS</text>
+<line x1="118" y1="129" x2="182" y2="129" stroke="#fbbf24" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="144" font-family="Arial" font-size="11" fill="#e8eaf0" text-anchor="middle" font-weight="bold">MINOXIDIL</text>
+<text x="150" y="159" font-family="Arial" font-size="9" fill="#fbbf24" text-anchor="middle" letter-spacing=".5">5% LIQUID</text>
+<line x1="118" y1="163" x2="182" y2="163" stroke="#fbbf24" stroke-opacity=".2" stroke-width=".5"/>
+<text x="150" y="172" font-family="Arial" font-size="6" fill="#6b7280" text-anchor="middle" letter-spacing=".5">RESEARCH USE ONLY</text>
+<rect x="118" y="62" width="64" height="22" rx="4" fill="url(#cp11)"/>
+<rect x="124" y="58" width="52" height="8" rx="3" fill="#b45309"/>
+<rect x="126" y="63" width="11" height="14" rx="3" fill="white" opacity=".18"/>
+<ellipse cx="150" cy="240" rx="41" ry="5" fill="#fbbf24" opacity=".05"/>
+</svg>
+</div>
+<div class="product-name">Minoxidil | 5%</div>
+<div class="product-desc">Topical vasodilator. Widely used in hair regrowth research and androgenic alopecia studies.</div>
+<div class="product-price">Contact for Price</div>
+<a href="https://t.me/YOURUSERNAME" target="_blank" class="btn-telegram"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.04 9.607c-.146.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.903.614z"/></svg>Order via Telegram</a>
+</div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section id="how-it-works">
+  <div class="section-header">
+    <div><div class="section-label">// process</div><h2 class="section-title">How It Works</h2></div>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card"><div class="step-num">01</div><div class="step-title">Browse the Catalog</div><div class="step-text">Find the compounds you need. All products listed for research purposes.</div></div>
+    <div class="step-card"><div class="step-num">02</div><div class="step-title">Message on Telegram</div><div class="step-text">Hit the order button on any product or reach out directly with your list.</div></div>
+    <div class="step-card"><div class="step-num">03</div><div class="step-title">Get a Quote</div><div class="step-text">Pricing and availability confirmed fast. Most orders quoted within hours.</div></div>
+    <div class="step-card"><div class="step-num">04</div><div class="step-title">Fast Discreet Shipping</div><div class="step-text">Domestic. Discreet packaging. Tracking provided on every order.</div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<section id="faq">
+  <div class="section-header">
+    <div><div class="section-label">// faq</div><h2 class="section-title">Questions</h2></div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q">Are these products for human use?<span class="faq-icon">+</span></button><div class="faq-a">All products sold on this site are strictly for research purposes only. Not intended for human consumption.</div></div>
+    <div class="faq-item"><button class="faq-q">How do I place an order?<span class="faq-icon">+</span></button><div class="faq-a">Click any "Order via Telegram" button on a product card, or message us directly at our Telegram handle. We'll get back to you quickly with availability and pricing.</div></div>
+    <div class="faq-item"><button class="faq-q">How long does shipping take?<span class="faq-icon">+</span></button><div class="faq-a">Domestic shipping typically takes 3–5 business days. Tracking is provided on every order. All packages are discreetly labeled.</div></div>
+    <div class="faq-item"><button class="faq-q">What payment methods are accepted?<span class="faq-icon">+</span></button><div class="faq-a">Payment details are discussed during the Telegram ordering process. Reach out and we'll walk you through it.</div></div>
+    <div class="faq-item"><button class="faq-q">Can I request products not listed here?<span class="faq-icon">+</span></button><div class="faq-a">Yes. Message us on Telegram and we can check availability on specific compounds not listed in the current catalog.</div></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<footer>
+  <div class="footer-logo">WISHTOBEPEPS</div>
+  <ul class="footer-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="https://t.me/YOURUSERNAME" target="_blank">Telegram</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 WISHTOBEPEPS · Research Use Only</div>
+</footer>
+
+<script>
+  const pills = document.querySelectorAll('.cat-pill');
+  const cards = document.querySelectorAll('.product-card[data-cat]');
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const filter = pill.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) { card.classList.remove('hidden'); }
+        else { card.classList.add('hidden'); }
+      });
+    });
+  });
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
